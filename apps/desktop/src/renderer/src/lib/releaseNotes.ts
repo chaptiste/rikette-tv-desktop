@@ -11,6 +11,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.2.11',
+    date: '2026-11-02',
+    title: 'Start with Windows fix',
+    items: [
+      'Fixed Rikette sometimes not starting with Windows: it now removes the old Rikette startup entry left behind by earlier versions, which could stop Windows before it reached Rikette.'
+    ]
+  },
+  {
     version: '0.2.10',
     date: '2026-10-26',
     title: 'Pick the window to record',

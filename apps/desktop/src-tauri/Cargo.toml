@@ -46,3 +46,4 @@ drag = "2.1"
 aes-gcm = "0.10"
 base64 = "0.22"
 windows = { workspace = true, features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Memory"] }
+windows-registry = "0.6"

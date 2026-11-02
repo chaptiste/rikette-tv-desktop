@@ -18,6 +18,8 @@ pub fn apply(enabled: bool) -> Result<()> {
     if cfg!(debug_assertions) {
         bail!("Start with OS is only available in the packaged desktop app.");
     }
+    #[cfg(windows)]
+    remove_electron_item();
     let launcher = events::app().autolaunch();
     // Apply even if the saved value matches: Windows may have disabled the item.
     let result = if enabled { launcher.enable() } else { launcher.disable() };
@@ -32,4 +34,20 @@ pub fn apply(enabled: bool) -> Result<()> {
 
 pub fn opened_at_login() -> bool {
     std::env::args().any(|arg| arg == AUTOSTART_ARG)
+}
+
+/// The Electron build's login item, named after its app id, still points at the exe the
+/// update removed. Windows runs the `Run` items in order and can stop at a dead one, so
+/// Rikette's own item never starts.
+#[cfg(windows)]
+fn remove_electron_item() {
+    const ELECTRON_ITEM: &str = "tv.rikette.app";
+    for key in [
+        r"Software\Microsoft\Windows\CurrentVersion\Run",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
+    ] {
+        if let Ok(key) = windows_registry::CURRENT_USER.options().write().open(key) {
+            let _ = key.remove_value(ELECTRON_ITEM);
+        }
+    }
 }
