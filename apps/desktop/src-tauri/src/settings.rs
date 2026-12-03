@@ -93,8 +93,8 @@ impl AppSettings {
     }
 
     fn validate(self) -> Result<Self> {
-        if ![15, 30, 60].contains(&self.buffer_sec) {
-            bail!("bufferSec must be 15, 30 or 60");
+        if ![15, 30, 60, 120].contains(&self.buffer_sec) {
+            bail!("bufferSec must be 15, 30, 60 or 120");
         }
         if ![30, 60].contains(&self.fps) {
             bail!("fps must be 30 or 60");
@@ -178,10 +178,12 @@ fn read_file() -> Result<(AppSettings, bool)> {
 
 fn clamp_buffer(raw: Option<&Value>) -> u32 {
     let n = raw.and_then(Value::as_f64).unwrap_or(f64::NAN);
-    if n == 15.0 || n == 30.0 || n == 60.0 {
+    if n == 15.0 || n == 30.0 || n == 60.0 || n == 120.0 {
         return n as u32;
     }
-    if n > 60.0 {
+    if n > 120.0 {
+        120
+    } else if n >= 60.0 {
         60
     } else if n >= 30.0 {
         30
@@ -247,7 +249,9 @@ mod tests {
     fn buffer_lengths_snap_to_the_allowed_values() {
         assert_eq!(clamp_buffer(Some(&Value::from(30))), 30);
         assert_eq!(clamp_buffer(Some(&Value::from(45))), 30);
-        assert_eq!(clamp_buffer(Some(&Value::from(120))), 60);
+        assert_eq!(clamp_buffer(Some(&Value::from(90))), 60);
+        assert_eq!(clamp_buffer(Some(&Value::from(120))), 120);
+        assert_eq!(clamp_buffer(Some(&Value::from(300))), 120);
         assert_eq!(clamp_buffer(Some(&Value::from(5))), 15);
         assert_eq!(clamp_buffer(None), 15);
     }

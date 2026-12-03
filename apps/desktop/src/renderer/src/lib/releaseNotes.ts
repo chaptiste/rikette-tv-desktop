@@ -11,6 +11,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.2.12',
+    date: '2026-11-11',
+    title: '2 minute replays',
+    items: [
+      'The replay buffer can now hold the last 2 minutes: pick 120s under Settings > Capture > Buffer.'
+    ]
+  },
+  {
     version: '0.2.11',
     date: '2026-11-02',
     title: 'Start with Windows fix',

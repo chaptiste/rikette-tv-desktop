@@ -22,7 +22,7 @@ use crate::{win, Backend, Event};
 
 const SAVE_TIMEOUT: Duration = Duration::from_secs(30);
 /// OBS caps the replay buffer itself; the app never asks for more.
-const MAX_REPLAY_SEC: u32 = 60;
+const MAX_REPLAY_SEC: u32 = 120;
 const AUDIO_BITRATE: i64 = 320;
 const VOLUME_EVERY: Duration = Duration::from_millis(400);
 

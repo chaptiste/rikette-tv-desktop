@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { captureModeSchema } from './api'
 import { encoderIds } from './codecs'
 
-export const BUFFER_SECONDS = [15, 30, 60] as const
+export const BUFFER_SECONDS = [15, 30, 60, 120] as const
 export type BufferSeconds = (typeof BUFFER_SECONDS)[number]
 
 export const qualityPresets = ['high', 'medium', 'low'] as const
@@ -32,7 +32,8 @@ export type EncoderPref = z.infer<typeof encoderPrefSchema>
 export const bufferSecondsSchema = z.union([
   z.literal(15),
   z.literal(30),
-  z.literal(60)
+  z.literal(60),
+  z.literal(120)
 ])
 
 export const fpsSchema = z.union([z.literal(30), z.literal(60)])
